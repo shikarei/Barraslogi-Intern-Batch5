@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisis Ruas Jalur Kritis Terhadap Gangguan Banjir – Batch 5 Internship</title>
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- CSS: base (variabel) -> page (template bersama) -> pages/flood (khusus halaman ini) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="css/pages/flood.css">
+</head>
+
+<body class="page" data-page="flood" data-theme="dark">
+  <div class="pg-progress" id="pgProgress" aria-hidden="true"></div>
+
+  <header class="pg-bar">
+    <a class="pg-back" href="index.html#project"><i class="bi bi-arrow-left"></i> Kembali ke Project</a>
+    <span class="pg-bar-title">Batch 5 Internship</span>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <header class="pg-hero" data-theme="dark">
+    <div class="pg-hero-bg" aria-hidden="true"></div>
+    <div class="pg-hero-shade" aria-hidden="true"></div>
+    <div class="pg-hero-inner">
+      <p class="pg-kicker">Project 2</p>
+      <h1 class="pg-title">Analisis Ruas Jalur Kritis Terhadap Gangguan Banjir</h1>
+      <p class="pg-lead">Menentukan ruas jalan paling kritis di Kecamatan Bojonegoro dari struktur jaringan jalan dan genangan banjir SAR.</p>
+      <ul class="pg-meta">
+        <li><span>Perusahaan</span>PT Barrakusuma Spatial Teknologi</li>
+        <li><span>Program</span>Batch 5 Internship</li>
+        <li><span>Peran</span>Analisis jaringan, deteksi banjir, dan simulasi (Python)</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ================= ISI ================= -->
+  <main class="pg-main">
+
+    <section class="pg-section" data-theme="dark">
+      <div class="pg-inner">
+        <h2 class="pg-h2 split">Latar belakang</h2>
+        <div class="pg-body">
+      <p class="reveal"><strong>Konteks:</strong> Kecamatan Bojonegoro (18 kelurahan/desa) terdampak banjir 22 Januari dan 1 Maret 2025.</p>
+      <p class="reveal"><strong>Masalah:</strong> jalan yang tergenang memutus akses dan memperlambat rute.</p>
+      <p class="reveal"><strong>Pendekatan:</strong> gabungkan kepentingan ruas dalam jaringan dengan keterdampakan banjirnya.</p>
+    
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section" data-theme="dark">
+      <div class="pg-inner">
+        <h2 class="pg-h2 split">Tujuan</h2>
+        <div class="pg-body">
+      <ul class="pg-list">
+        <li class="reveal"><strong>Penting:</strong> ruas mana yang paling berperan di jaringan jalan?</li>
+        <li class="reveal"><strong>Terdampak:</strong> ruas mana yang tergenang pada dua kejadian banjir?</li>
+        <li class="reveal"><strong>Kritis:</strong> ruas mana yang paling berbahaya bila terputus?</li>
+      </ul>
+    
+        </div>
+      </div>
+    </section>
+
+    <!-- Angka ringkas: diisi dari "stats" di js/pages/flood.js (disembunyikan jika kosong) -->
+    <section class="pg-section" data-theme="dark">
+      <div class="pg-inner">
+        <h2 class="pg-h2 split">Ringkasan</h2>
+        <div class="pg-body">
+      <div class="pg-stats" id="pgStats"></div>
+    
+        </div>
+      </div>
+    </section>
+
+    <!-- Tahapan: diisi dari "steps" di js/pages/flood.js -->
+    <section class="pg-section" data-theme="navy">
+      <div class="pg-inner">
+        <h2 class="pg-h2 split">Tahapan pengerjaan</h2>
+        <div class="pg-body">
+      <ol class="pg-steps" id="pgSteps"></ol>
+    
+        </div>
+      </div>
+    </section>
+
+    <!-- Data & tools: diisi dari "tools" di js/pages/flood.js -->
+    <section class="pg-section" data-theme="navy">
+      <div class="pg-inner">
+        <h2 class="pg-h2 split">Data dan tools</h2>
+        <div class="pg-body">
+      <ul class="pg-tools" id="pgTools"></ul>
+    
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section" data-theme="light">
+      <div class="pg-inner">
+        <h2 class="pg-h2 split">Hasil</h2>
+        <div class="pg-body">
+      <ul class="pg-list">
+        <li class="reveal">Ruas tergenang: 357 (11,6%) pada 22 Januari dan 245 (7,9%) pada 1 Maret; 33 ruas tergenang di keduanya.</li>
+        <li class="reveal">Jl. Lettu Suyitno memutus 3 titik asal (9 pasangan rute) saat tergenang.</li>
+        <li class="reveal">Ruas paling kritis: Jl. Rajawali (skor 0,808) dan Jl. Panglima Polim (0,794).</li>
+      </ul>
+    
+      <div class="pg-figures">
+        <figure class="pg-figure reveal" style="--i:0">
+          <!-- Ganti blok placeholder ini dengan: <img src="assets/img/flood-1.jpg" alt="Peta nilai betweenness centrality ruas jalan"> -->
+          <div class="pg-placeholder"><i class="bi bi-image"></i>Tempatkan gambar atau peta di sini</div>
+          <figcaption>Peta nilai betweenness centrality ruas jalan</figcaption>
+        </figure>
+        <figure class="pg-figure reveal" style="--i:1">
+          <!-- Ganti blok placeholder ini dengan: <img src="assets/img/flood-2.jpg" alt="Peta ruas jalan kritis terhadap banjir"> -->
+          <div class="pg-placeholder"><i class="bi bi-image"></i>Tempatkan gambar atau peta di sini</div>
+          <figcaption>Peta ruas jalan kritis terhadap banjir</figcaption>
+        </figure>
+      </div>
+
+    
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section" data-theme="light">
+      <div class="pg-inner">
+        <h2 class="pg-h2 split">Kesimpulan</h2>
+        <div class="pg-body">
+      <ul class="pg-list">
+        <li class="reveal"><strong>Penting:</strong> Jl. Jaksa Agung Suprapto dan Jl. Lettu Suyitno berperan terbesar di jaringan.</li>
+        <li class="reveal"><strong>Terdampak:</strong> genangan seluas 232 ha (22 Januari) dan 352 ha (1 Maret).</li>
+        <li class="reveal"><strong>Kritis:</strong> 130 kandidat ruas (16,0 km) diperingkat; validasi dilakukan secara kualitatif.</li>
+      </ul>
+    
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= NAVIGASI ANTAR-PROJECT ================= -->
+  <nav class="pg-pager" aria-label="Project lainnya" data-theme="light">
+    <div class="pg-nav-slot reveal">
+      <a class="pg-nav prev" href="sppr.html" style="--nav-accent: var(--cyan); --nav-img: var(--bg-image)"
+         aria-label="Project sebelumnya: Pengambilan Sample Training Data GeoAI SPPR">
+        <span class="pg-nav-bg" aria-hidden="true"></span>
+        <span class="pg-nav-bar" aria-hidden="true"></span>
+        <span class="pg-nav-num" aria-hidden="true">01</span>
+        <span class="pg-nav-icon" aria-hidden="true"><i class="bi bi-arrow-left"></i><i class="bi bi-arrow-left"></i></span>
+        <span class="pg-nav-text"><small>Project sebelumnya</small><strong>Pengambilan Sample Training Data GeoAI SPPR</strong></span>
+      </a>
+    </div>
+    <div class="pg-nav-slot reveal">
+      <a class="pg-nav next" href="mining.html" style="--nav-accent: var(--white); --nav-img: var(--bg-image)"
+         aria-label="Project berikutnya: Dashboard Mining Detection and Protected Areas">
+        <span class="pg-nav-bg" aria-hidden="true"></span>
+        <span class="pg-nav-bar" aria-hidden="true"></span>
+        <span class="pg-nav-num" aria-hidden="true">03</span>
+        <span class="pg-nav-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+        <span class="pg-nav-text"><small>Project berikutnya</small><strong>Dashboard Mining Detection and Protected Areas</strong></span>
+      </a>
+    </div>
+  </nav>
+
+  <footer class="pg-footer" data-theme="light">Batch 5 Internship · PT Barrakusuma Spatial Teknologi</footer>
+
+  <!-- Script: data halaman dulu, lalu logika bersama -->
+  <script src="js/pages/flood.js" defer></script>
+  <script src="js/page.js" defer></script>
+</body>
+</html>

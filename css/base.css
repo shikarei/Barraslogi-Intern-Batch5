@@ -1,0 +1,68 @@
+/* =========================================================
+   base.css — variabel, reset, latar belakang
+   ========================================================= */
+:root {
+  /* Ganti dengan fotomu sendiri, mis. url("../assets/img/gedung.jpg") */
+  --bg-image: url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80");
+
+  /* Foto latar section Project (beda dari foto hero) */
+  --project-bg-image: url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2000&q=80");
+
+  /* Palet warna */
+  --cyan: #c2f9ff;
+  --amber: #ffb56b;
+  --white: #ffffff;
+  --black: #000000;
+
+  --panel: rgba(8, 14, 22, 0.78);
+  --muted: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.14);
+
+  --font: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--white);
+  background: var(--black);
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+.btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* Foto latar (tetap saat scroll) */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: #0b1a26 var(--bg-image) center / cover no-repeat;
+  /* geser halus mengikuti kursor (js/hero.js) + zoom perlahan (Ken Burns) */
+  translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -12px);
+  transition: translate 0.9s ease-out;
+  transform: scale(1.05);
+}
+.js .bg {
+  animation: bgIntro 2.8s cubic-bezier(0.22, 0.61, 0.36, 1) backwards,
+             bgDrift 38s ease-in-out 2.8s infinite alternate;
+}
+@keyframes bgIntro { from { transform: scale(1.18); opacity: 0.35; } }
+@keyframes bgDrift { from { transform: scale(1.05); } to { transform: scale(1.11); } }
+
+/* Lapisan hitam, opacity diatur js/background.js */
+.bg-fade {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--black);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .bg { animation: none; transform: none; translate: none; transition: none; }
+}

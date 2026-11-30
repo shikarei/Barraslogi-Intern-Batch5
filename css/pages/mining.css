@@ -1,0 +1,9 @@
+/* =========================================================
+   css/pages/mining.css — pengaturan khusus halaman "Dashboard Mining Detection and Protected Areas"
+   Tambahkan gaya unik halaman ini di bawah.
+   ========================================================= */
+:root {
+  --page-accent: var(--amber);            /* aksen pada latar hitam / navy */
+  --page-accent-light: #002945;            /* aksen pada latar #B4C8DB (harus cukup gelap) */
+  --page-hero-image: var(--bg-image);      /* foto hero: ganti dengan url("../../assets/img/...") */
+}

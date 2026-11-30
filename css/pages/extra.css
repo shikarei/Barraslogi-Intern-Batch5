@@ -1,0 +1,99 @@
+/* =========================================================
+   css/pages/extra.css — halaman "Kegiatan Pendukung Lainnya"
+   Aksen oranye (amber), sama seperti project Analisis Ruas Jalur Kritis.
+   ========================================================= */
+:root {
+  --page-accent: var(--amber);            /* aksen pada latar hitam / navy */
+  --page-accent-light: #8a4100;           /* aksen pada latar #B4C8DB */
+  --page-hero-image: var(--bg-image);
+}
+
+/* ---------- Pembuka daftar kegiatan ---------- */
+.ex-wrap { max-width: 1240px; margin: 0 auto; }
+.ex-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: start;
+  margin-bottom: clamp(48px, 7vw, 90px);
+}
+.ex-intro .pg-h2 { position: static; }
+.ex-intro p {
+  font-size: clamp(1.15rem, 1.55vw, 1.35rem);
+  line-height: 1.75;
+  color: var(--pg-muted);
+}
+
+/* ---------- Satu kegiatan ---------- */
+.ex-item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: start;
+  padding: clamp(60px, 8vw, 110px) 0;
+  border-top: 1px solid var(--pg-line);
+}
+
+.ex-head { position: sticky; top: 110px; }
+
+.ex-num {
+  display: block;
+  margin-bottom: 14px;
+  font-size: clamp(4.4rem, 8vw, 7.4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--pg-accent);
+}
+
+.ex-title {
+  position: static;
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  line-height: 1.12;
+}
+
+.ex-time {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--pg-accent);
+  background: var(--pg-surface);
+  border: 1px solid var(--pg-line);
+}
+
+.pg-body .ex-sum {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--pg-text);
+}
+
+.ex-block { margin-top: 36px; }
+.ex-label {
+  margin-bottom: 18px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--pg-accent);
+}
+
+.ex-tools { margin-top: 34px; }
+
+.ex-figs {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+.ex-figs .pg-figure img,
+.ex-figs .pg-placeholder { aspect-ratio: 4 / 3; }
+
+@media (max-width: 900px) {
+  .ex-intro,
+  .ex-item { grid-template-columns: 1fr; gap: 32px; }
+  .ex-head { position: static; }
+}

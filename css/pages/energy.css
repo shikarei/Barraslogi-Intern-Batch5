@@ -1,0 +1,9 @@
+/* =========================================================
+   css/pages/energy.css — pengaturan khusus halaman "Dashboard Persebaran Fasilitas Energi Baru Terbarukan"
+   Tambahkan gaya unik halaman ini di bawah.
+   ========================================================= */
+:root {
+  --page-accent: var(--cyan);            /* aksen pada latar hitam / navy */
+  --page-accent-light: #065a6b;            /* aksen pada latar #B4C8DB (harus cukup gelap) */
+  --page-hero-image: var(--project-bg-image);      /* foto hero: ganti dengan url("../../assets/img/...") */
+}

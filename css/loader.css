@@ -1,0 +1,237 @@
+/* =========================================================
+   loader.css — layar pembuka (loading screen) halaman utama
+   Aktif hanya saat <html class="is-loading"> (diatur di index.html + js/loader.js)
+   ========================================================= */
+.loader { display: none; }
+html.is-loading { overflow: hidden; }
+html.is-loading .loader { display: block; }
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  color: var(--white);
+  font-family: var(--font);
+  --ld-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --ld-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dua tirai hitam yang membuka dari tengah saat selesai */
+.ld-panel {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50.2%;
+  background: #000;
+  transition: transform 1.15s var(--ld-ease);
+  will-change: transform;
+}
+.ld-panel.top { top: 0; }
+.ld-panel.bottom { bottom: 0; }
+.loader.is-open .ld-panel.top { transform: translateY(-101%); }
+.loader.is-open .ld-panel.bottom { transform: translateY(101%); }
+
+/* Cahaya lembut cyan & amber yang bergerak pelan */
+.ld-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+.ld-glow::before, .ld-glow::after {
+  content: "";
+  position: absolute;
+  width: 60vmax; height: 60vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0;
+  animation: ldFade 1.6s ease 0.1s forwards, ldDrift 9s ease-in-out infinite alternate;
+}
+.ld-glow::before {
+  left: -18vmax; top: -22vmax;
+  background: radial-gradient(circle, rgba(194, 249, 255, 0.28), transparent 65%);
+}
+.ld-glow::after {
+  right: -20vmax; bottom: -24vmax;
+  background: radial-gradient(circle, rgba(255, 181, 107, 0.24), transparent 65%);
+  animation-direction: normal, alternate-reverse;
+}
+@keyframes ldFade { to { opacity: 1; } }
+@keyframes ldDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(6vmax, 4vmax, 0) scale(1.15); }
+}
+
+/* Bingkai tipis di tepi layar */
+.ld-frame {
+  position: absolute;
+  inset: clamp(14px, 2.4vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transform: scale(1.04);
+  animation: ldFrame 1.4s var(--ld-out) 0.2s forwards;
+  transition: opacity 0.6s ease, transform 0.9s var(--ld-ease);
+}
+@keyframes ldFrame { to { opacity: 1; transform: scale(1); } }
+.loader.is-done .ld-frame { opacity: 0; transform: scale(0.97); }
+
+/* Konten tengah: kata di atas garis, keterangan di bawah garis */
+.ld-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.ld-word {
+  align-self: end;
+  margin: 0 0 clamp(10px, 1.6vw, 22px);
+  display: flex;
+  font-size: clamp(54px, 13.5vw, 200px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  margin-right: -0.16em;
+  animation: ldTrack 2.4s var(--ld-out) 0.3s forwards;
+  transition: transform 0.8s var(--ld-ease), opacity 0.6s ease, filter 0.6s ease;
+}
+@keyframes ldTrack { to { letter-spacing: 0.01em; margin-right: -0.01em; } }
+
+.ld-l {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0;
+}
+.ld-l i {
+  display: block;
+  font-style: normal;
+  color: var(--cyan);
+  transform: translateY(115%) rotate(7deg);
+  transform-origin: left bottom;
+  animation:
+    ldLetter 1.1s var(--ld-out) forwards,
+    ldTint 1.4s ease forwards;
+  animation-delay: calc(0.45s + var(--n) * 75ms), calc(0.9s + var(--n) * 75ms);
+}
+@keyframes ldLetter { to { transform: translateY(0) rotate(0); } }
+@keyframes ldTint { from { color: var(--cyan); } to { color: var(--white); } }
+
+/* Garis tengah: tumbuh dari tengah, lalu melebar penuh saat selesai */
+.ld-rule {
+  width: min(46vw, 520px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--amber) 20%, var(--amber) 80%, transparent);
+  transform: scaleX(0);
+  animation: ldRule 1.5s var(--ld-ease) 1s forwards;
+  transition: width 0.8s var(--ld-ease), opacity 0.4s ease 0.55s;
+}
+@keyframes ldRule { to { transform: scaleX(1); } }
+.loader.is-done .ld-rule { width: 100vw; }
+.loader.is-open .ld-rule { opacity: 0; }
+
+.ld-sub {
+  align-self: start;
+  margin: clamp(14px, 2vw, 26px) 0 0;
+  font-size: clamp(14px, 2.2vw, 30px);
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 0.9em;
+  transition: transform 0.8s var(--ld-ease), opacity 0.6s ease;
+}
+.ld-sub span {
+  display: inline-block;
+  overflow: hidden;
+}
+.ld-sub b {
+  display: block;
+  font-weight: 800;
+  transform: translateY(120%);
+  animation: ldLetter 1s var(--ld-out) forwards;
+}
+.ld-sub span:nth-child(1) b { color: var(--amber); animation-delay: 1.5s; }
+.ld-sub span:nth-child(2) b { color: var(--white); animation-delay: 1.65s; font-weight: 300; }
+.ld-sub span:nth-child(3) b { color: var(--cyan); animation-delay: 1.8s; }
+
+/* Keterangan sudut + penghitung */
+.ld-meta {
+  position: absolute;
+  font-size: clamp(10px, 1.1vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  animation: ldFade 1s ease 1.2s forwards;
+  transition: opacity 0.5s ease;
+}
+.ld-meta.tl { left: clamp(28px, 4vw, 54px); top: clamp(26px, 3.6vw, 48px); }
+.ld-meta.tr { right: clamp(28px, 4vw, 54px); top: clamp(26px, 3.6vw, 48px); color: var(--cyan); }
+.ld-meta.br { right: clamp(28px, 4vw, 54px); bottom: clamp(48px, 5.4vw, 70px); }
+.ld-count {
+  position: absolute;
+  left: clamp(28px, 4vw, 54px);
+  bottom: clamp(44px, 5vw, 66px);
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+  opacity: 0;
+  animation: ldFade 1s ease 1s forwards;
+  transition: opacity 0.5s ease;
+}
+.ld-count small {
+  font-size: 0.32em;
+  font-weight: 600;
+  color: var(--amber);
+  margin-left: 0.2em;
+}
+.ld-bar {
+  position: absolute;
+  left: clamp(28px, 4vw, 54px);
+  right: clamp(28px, 4vw, 54px);
+  bottom: clamp(28px, 3.4vw, 44px);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+.ld-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--amber));
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+/* Saat selesai: teks naik sedikit dan memudar, lalu tirai terbuka */
+.loader.is-done .ld-word { transform: translateY(-18px) scale(1.04); opacity: 0; filter: blur(6px); }
+.loader.is-done .ld-sub { transform: translateY(18px); opacity: 0; }
+.loader.is-done .ld-meta,
+.loader.is-done .ld-count,
+.loader.is-done .ld-bar { opacity: 0 !important; }
+.loader.is-open .ld-glow { opacity: 0; }
+
+/* Tahan animasi hero sampai tirai terbuka (supaya pembukaan hero terlihat) */
+html.is-loading .hero *,
+html.is-loading .hero *::before,
+html.is-loading .hero *::after { animation-play-state: paused !important; }
+
+@media (max-width: 560px) {
+  .ld-sub { letter-spacing: 0.3em; margin-right: -0.3em; gap: 0.6em; }
+  .ld-meta.br { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-word, .ld-l i, .ld-sub b, .ld-rule, .ld-meta, .ld-count, .ld-frame, .ld-glow::before, .ld-glow::after {
+    animation: none !important;
+    opacity: 1; transform: none; letter-spacing: 0.01em;
+  }
+  .ld-panel { transition-duration: 0.4s; }
+}

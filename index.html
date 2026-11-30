@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batch 5 Internship – PT Barrakusuma Spatial Teknologi</title>
+
+  <!-- Aktifkan mode JS sedini mungkin agar animasi reveal tidak berkedip -->
+  <script>
+    document.documentElement.classList.add('js');
+    /* Loading screen tampil kecuali URL memakai hash (mis. kembali dari halaman project) */
+    if (!location.hash) document.documentElement.classList.add('is-loading');
+  </script>
+
+  <!-- Font & ikon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Stylesheet (urutan penting: base dulu) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/collage.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+
+<body>
+  <!-- ================= LOADING SCREEN ================= -->
+  <div class="loader" id="loader" role="status" aria-label="Memuat halaman">
+    <div class="ld-panel top" aria-hidden="true"></div>
+    <div class="ld-panel bottom" aria-hidden="true"></div>
+    <div class="ld-glow" aria-hidden="true"></div>
+    <div class="ld-frame" aria-hidden="true"></div>
+
+    <div class="ld-center">
+      <div class="ld-word" aria-label="Barraslogi">Barraslogi</div>
+      <span class="ld-rule" aria-hidden="true"></span>
+      <p class="ld-sub"><span><b>Batch</b></span><span><b>5</b></span><span><b>Internship</b></span></p>
+    </div>
+
+    <span class="ld-meta tl" aria-hidden="true">Kerja Praktik</span>
+    <span class="ld-meta tr" aria-hidden="true">2026</span>
+    <span class="ld-meta br" aria-hidden="true">PT Barrakusuma Spatial Teknologi</span>
+    <div class="ld-count" aria-hidden="true"><span class="ld-num">000</span><small>%</small></div>
+    <div class="ld-bar" aria-hidden="true"><i></i></div>
+  </div>
+
+  <!-- Latar foto + lapisan hitam yang menebal saat scroll -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-fade" id="bgFade" aria-hidden="true"></div>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="home">
+    <div class="panel">
+      <div class="panel-glow" aria-hidden="true"></div>
+
+      <nav class="hero-nav" aria-label="Navigasi utama">
+        <a class="nav-link is-active" href="#home" aria-label="Home" aria-current="page">
+          <i class="bi bi-house-door-fill"></i><span>Home</span>
+        </a>
+        <ul>
+          <li>
+            <a class="nav-link" href="#timeline" aria-label="Timeline">
+              <i class="bi bi-clock-history"></i><span>Timeline</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#project" aria-label="Project">
+              <i class="bi bi-folder2-open"></i><span>Project</span>
+            </a>
+          </li>
+          <!-- Tambah menu baru di sini -->
+        </ul>
+      </nav>
+
+      <!-- Animated image collage: isi gambar di js/hero-data.js -->
+      <div class="collage" id="heroCollage" role="group" aria-label="Galeri hasil project"></div>
+
+      <div class="content">
+        <h1>
+          <span class="badge">Batch 5</span>
+          <span class="big" aria-label="Internship"><span class="c" aria-hidden="true"><span class="ci" style="--n:0">I</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:1">n</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:2">t</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:3">e</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:4">r</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:5">n</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:6">s</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:7">h</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:8">i</span></span><span class="c" aria-hidden="true"><span class="ci" style="--n:9">p</span></span></span>
+        </h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="company">
+          <span class="company-ic" aria-hidden="true"><i class="bi bi-buildings-fill"></i></span>
+          <span>PT Barrakusuma Spatial Teknologi</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="fade-out" aria-hidden="true"></div>
+
+  <!-- ================= TIMELINE ================= -->
+  <section id="timeline">
+    <div class="tl-inner">
+      <div class="tl-head">
+        <h2>Timeline Internship</h2>
+        <p>Perjalanan Batch 5 selama tiga bulan di PT Barrakusuma Spatial Teknologi.</p>
+      </div>
+      <!-- Item dibuat otomatis oleh js/timeline.js dari js/timeline-data.js -->
+      <div id="timelineList"></div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECT ================= -->
+  <section id="project">
+    <div class="project-bg" aria-hidden="true"></div>
+    <div class="project-shade" aria-hidden="true"></div>
+
+    <div class="pj-inner">
+      <div class="pj-head" id="pjHead">
+        <h2>Project</h2>
+        <p>Proyek geospasial yang dikerjakan selama internship.</p>
+      </div>
+      <!-- Kartu dibuat otomatis oleh js/project.js dari js/project-data.js -->
+      <div class="pj-stage" id="projectStage" role="region"
+           aria-roledescription="carousel" aria-label="Daftar project"></div>
+      <div class="pj-dots" id="projectDots"></div>
+      <p class="pj-hint"></p>
+    </div>
+  </section>
+
+  <!-- Section baru taruh di sini, sebelum <script> -->
+
+  <!-- Script (urutan penting: data -> modul -> main) -->
+  <script src="js/loader.js" defer></script>
+  <script src="js/timeline-data.js" defer></script>
+  <script src="js/project-data.js" defer></script>
+  <script src="js/background.js" defer></script>
+  <script src="js/timeline.js" defer></script>
+  <script src="js/project.js" defer></script>
+  <script src="js/hero-data.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

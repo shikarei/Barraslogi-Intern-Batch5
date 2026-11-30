@@ -1,0 +1,358 @@
+/* =========================================================
+   project.css — section Project: foto kota, transisi dari hitam,
+   4 kartu kaca dalam satu baris (coverflow: kartu terpilih di tengah)
+   ========================================================= */
+#project {
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+  padding: clamp(150px, 22vh, 240px) clamp(20px, 6vw, 96px) clamp(130px, 18vh, 200px);
+}
+
+/* ---------- Foto latar (bergeser halus saat scroll / parallax) ---------- */
+.project-bg {
+  position: absolute;
+  inset: -12% 0;
+  z-index: 0;
+  background: #05090e var(--project-bg-image) center / cover no-repeat;
+  transform: translate3d(0, var(--py, 0px), 0);
+  will-change: transform;
+}
+
+/* ---------- Gradasi: hitam di atas (menyambung ke timeline) dan di bawah ----------
+   Titik awal gradasi persis #000 agar menyatu dengan latar timeline.      */
+.project-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom,
+      #000 0%,
+      rgba(0, 0, 0, 0.94) 8%,
+      rgba(0, 0, 0, 0.82) 16%,
+      rgba(0, 0, 0, 0.64) 26%,
+      rgba(0, 0, 0, 0.42) 38%,
+      rgba(0, 0, 0, 0.2) 50%,
+      rgba(0, 0, 0, 0) 62%),
+    linear-gradient(to top,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 9%,
+      rgba(0, 0, 0, 0.3) 18%,
+      rgba(0, 0, 0, 0) 30%),
+    rgba(0, 0, 0, 0.38);
+}
+
+.pj-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* ---------- Judul "Project" (di luar kartu) ---------- */
+.pj-head { margin-bottom: clamp(44px, 7vw, 76px); }
+.pj-head h2 {
+  font-size: clamp(3.2rem, 9vw, 6.4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+}
+.pj-head p {
+  margin-top: 20px;
+  max-width: 460px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* =========================================================
+   STAGE — semua kartu menumpuk di satu sel grid; posisi diatur
+   lewat atribut data-pos (selisih index kartu terhadap kartu aktif)
+   data-pos="0" = di tengah & besar, ±1/±2/±3 = di kiri/kanan & lebih kecil
+   ========================================================= */
+.pj-stage {
+  --cw: clamp(240px, 27vw, 520px);                      /* lebar kartu aktif */
+  --ic: clamp(46px, calc(var(--cw) * 0.12), 60px);       /* ukuran ikon */
+  display: grid;
+  justify-items: center;
+  align-items: stretch;                   /* tinggi semua kartu = kartu tertinggi */
+  padding: 20px 0;
+  touch-action: pan-y;                    /* swipe horizontal dipakai untuk ganti kartu */
+}
+
+.pj-card {
+  --accent: var(--cyan);
+  --tx: 0;
+  --sc: 1;
+  --op: 1;
+
+  grid-area: 1 / 1;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: var(--cw);
+  padding: clamp(26px, calc(var(--cw) * 0.085), 44px) clamp(22px, calc(var(--cw) * 0.075), 40px) clamp(22px, calc(var(--cw) * 0.07), 36px);
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+  transform: translate3d(calc(var(--tx) * var(--cw)), 0, 0) scale(var(--sc));
+  opacity: var(--op);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.6s ease,
+    background 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.6s ease;
+}
+.pj-card[data-accent="amber"] { --accent: var(--amber); }
+.pj-card[data-accent="white"] { --accent: var(--white); }
+.pj-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+/* ---------- Posisi tiap kartu (urutan kiri ke kanan tetap) ---------- */
+.pj-card[data-pos="0"]  { --tx: 0;     --sc: 1;    --op: 1;    z-index: 10; cursor: default; }
+.pj-card[data-pos="1"]  { --tx: 0.9;   --sc: 0.84; --op: 0.8;  z-index: 9; }
+.pj-card[data-pos="-1"] { --tx: -0.9;  --sc: 0.84; --op: 0.8;  z-index: 9; }
+.pj-card[data-pos="2"]  { --tx: 1.32;  --sc: 0.7;  --op: 0.62; z-index: 8; }
+.pj-card[data-pos="-2"] { --tx: -1.32; --sc: 0.7;  --op: 0.62; z-index: 8; }
+.pj-card[data-pos="3"]  { --tx: 1.48;  --sc: 0.58; --op: 0.45; z-index: 7; }
+.pj-card[data-pos="4"]  { --tx: 1.6;   --sc: 0.5;  --op: 0.32; z-index: 6; }
+.pj-card[data-pos="-3"] { --tx: -1.48; --sc: 0.58; --op: 0.45; z-index: 7; }
+.pj-card[data-pos="-4"] { --tx: -1.6;  --sc: 0.5;  --op: 0.32; z-index: 6; }
+
+/* Kartu terpilih: lebih terang, tepi beraksen, bayangan lebih dalam */
+.pj-card[data-pos="0"] {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.55),
+    0 0 70px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Garis aksen di sisi atas: menyapu dari kiri saat kartu terpilih */
+.pj-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent), transparent 85%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.pj-card[data-pos="0"]::after {
+  transform: scaleX(1);
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s;
+}
+
+/* Cahaya lembut yang mengikuti kursor (hanya di kartu terpilih) */
+.pj-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%),
+              color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.pj-card[data-pos="0"]:hover::before { opacity: 1; }
+
+/* ---------- Isi kartu ---------- */
+.pj-icon {
+  flex: none;
+  width: var(--ic);
+  height: var(--ic);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--ic) * 0.42);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  margin-left: 0;
+  transition: margin-left 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* Kartu jauh di kanan: ikon pindah ke sisi luar agar tetap terlihat di tumpukan */
+.pj-card[data-pos="2"] .pj-icon,
+.pj-card[data-pos="3"] .pj-icon,
+.pj-card[data-pos="4"] .pj-icon { margin-left: calc(100% - var(--ic)); }
+
+.pj-card h3 {
+  margin-top: 24px;
+  font-size: clamp(1.2rem, calc(var(--cw) * 0.056), 1.9rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--white);
+  transition: opacity 0.5s ease;
+}
+.pj-card[data-pos="2"] h3,
+.pj-card[data-pos="-2"] h3,
+.pj-card[data-pos="3"] h3,
+.pj-card[data-pos="-3"] h3,
+.pj-card[data-pos="4"] h3,
+.pj-card[data-pos="-4"] h3 { opacity: 0; }
+
+.pj-card p,
+.pj-foot {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.pj-card p {
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: clamp(0.95rem, calc(var(--cw) * 0.04), 1.2rem);
+}
+.pj-card[data-pos="0"] p,
+.pj-card[data-pos="0"] .pj-foot {
+  opacity: 1;
+  transition: opacity 0.6s ease 0.35s;
+}
+
+.pj-foot {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.pj-tags {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+.pj-tags li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: clamp(0.8rem, calc(var(--cw) * 0.03), 0.95rem);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- Tombol panah (buka halaman detail) ---------- */
+.pj-go {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.pj-go i { transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.pj-go:hover,
+.pj-go:focus-visible {
+  background: var(--accent);
+  color: #06101a;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.pj-go:hover i,
+.pj-go:focus-visible i { transform: translateX(4px); }
+.pj-go:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+/* Pada kartu yang belum terpilih, klik tidak ke tombol (hanya memilih kartu) */
+.pj-card:not([data-pos="0"]) .pj-go { pointer-events: none; }
+
+/* ---------- Animasi pembuka: kartu menyebar dari tengah ---------- */
+.pj-stage:not(.is-ready) .pj-card {
+  transform: translate3d(0, 28px, 0) scale(0.78);
+  opacity: 0;
+}
+.pj-stage.is-intro .pj-card { transition-delay: calc(var(--i, 0) * 110ms); }
+
+/* ---------- Indikator (dots) & petunjuk ---------- */
+.pj-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 34px;
+}
+.pj-dot {
+  --accent: var(--cyan);
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  transition: width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), background 0.4s ease;
+}
+.pj-dot[data-accent="amber"] { --accent: var(--amber); }
+.pj-dot[data-accent="white"] { --accent: var(--white); }
+.pj-dot:hover { background: rgba(255, 255, 255, 0.6); }
+.pj-dot[aria-current="true"] { width: 30px; background: var(--accent); }
+.pj-dot:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+.pj-hint {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Animasi masuk judul (hanya aktif jika JS jalan)
+   ========================================================= */
+.js .pj-head h2,
+.js .pj-head p { opacity: 0; }
+
+.js .pj-head.is-visible h2 {
+  opacity: 1;
+  animation: pjHeading 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+.js .pj-head.is-visible p {
+  opacity: 1;
+  animation: pjRise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s backwards;
+}
+
+@keyframes pjHeading {
+  from { opacity: 0; transform: translateY(26px); letter-spacing: 0.1em; }
+  to   { opacity: 1; transform: none;             letter-spacing: normal; }
+}
+@keyframes pjRise {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Mobile: kartu aktif besar, tetangga mengintip di sisi ---------- */
+@media (max-width: 760px) {
+  .pj-stage { --cw: min(76vw, 340px); }
+  .pj-card { padding: 28px 24px 24px; }
+  .pj-card[data-pos="2"],
+  .pj-card[data-pos="-2"],
+  .pj-card[data-pos="3"],
+  .pj-card[data-pos="-3"],
+  .pj-card[data-pos="4"],
+  .pj-card[data-pos="-4"] { --op: 0; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .pj-head h2,
+  .js .pj-head p { opacity: 1; }
+  .js .pj-head.is-visible h2,
+  .js .pj-head.is-visible p { animation: none; }
+  .project-bg { transform: none; will-change: auto; }
+  .pj-card, .pj-card::after, .pj-icon, .pj-dot, .pj-go, .pj-go i { transition: none !important; }
+}

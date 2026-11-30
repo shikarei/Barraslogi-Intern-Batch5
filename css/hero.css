@@ -1,0 +1,244 @@
+/* =========================================================
+   hero.css — pembuka halaman: panel, navigasi, judul, animasi masuk
+   Hierarki teks:  badge "Batch 5" (kecil, aksen)
+                   -> "Internship" (dominan)
+                   -> nama perusahaan (pendukung, tetap mudah dibaca)
+   ========================================================= */
+.hero {
+  --hero-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 56px);
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  min-height: min(760px, 88svh);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(100deg, rgba(5, 12, 20, 0.9) 0%, rgba(5, 12, 20, 0.78) 45%, rgba(5, 12, 20, 0.4) 100%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+/* Cahaya lembut mengikuti kursor */
+.panel-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--gx, 72%) var(--gy, 38%), rgba(194, 249, 255, 0.14), transparent 62%);
+  transition: background-position 0.3s ease;
+}
+
+/* ---------- Navigasi ---------- */
+.hero-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(20px, 2.6vw, 34px) clamp(22px, 4vw, 56px);
+}
+.hero-nav ul {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--white);
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.4s var(--hero-ease);
+}
+.nav-link i {
+  font-size: 1.25em;
+  color: var(--cyan);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+}
+.nav-link:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
+.nav-link:hover i { transform: scale(1.22) rotate(-8deg); color: var(--amber); }
+.nav-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.hero-nav > .nav-link {                       /* Home berdiri sendiri */
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.nav-link.is-active { background: rgba(255, 255, 255, 0.14); }
+
+/* ---------- Judul ---------- */
+.content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(24px, 5vw, 72px) clamp(44px, 6vw, 88px);
+  translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 6px);
+  transition: translate 0.6s ease-out;
+}
+
+h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(10px, 1.6vw, 20px);
+  line-height: 1;
+  color: var(--white);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 24px 9px 18px;
+  border-radius: 999px;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  background: rgba(194, 249, 255, 0.1);
+  border: 1px solid rgba(194, 249, 255, 0.45);
+}
+.badge::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: dotPulse 2.4s ease-out infinite;
+}
+
+.big {
+  display: block;
+  font-size: clamp(3.4rem, 8.4vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45);
+}
+/* Setiap huruf punya "topeng" agar bisa menyelinap naik */
+.big .c {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.02em 0.18em;
+  margin: -0.08em -0.02em -0.18em;
+}
+.big .ci { display: inline-block; transform-origin: 0% 100%; }
+
+.rule {
+  display: block;
+  width: clamp(72px, 9vw, 120px);
+  height: 3px;
+  margin: clamp(24px, 3vw, 38px) 0 clamp(20px, 2.4vw, 30px);
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--cyan), var(--amber));
+  transform-origin: left;
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--white);
+}
+.company-ic {
+  flex: none;
+  width: clamp(46px, 4.4vw, 56px);
+  height: clamp(46px, 4.4vw, 56px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  color: var(--amber);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Gradasi transparan -> hitam ---------- */
+.fade-out {
+  height: 70vh;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, var(--black) 100%);
+}
+
+/* =========================================================
+   ANIMASI PEMBUKA (aktif jika JS jalan)
+   urutan: panel -> navigasi -> badge -> huruf judul -> garis -> perusahaan
+   ========================================================= */
+.js .panel { animation: heroPanel 1.4s var(--hero-ease) backwards; }
+
+.js .hero-nav > .nav-link,
+.js .hero-nav li {
+  animation: heroDrop 0.9s var(--hero-ease) backwards;
+}
+.js .hero-nav > .nav-link { animation-delay: 0.55s; }
+.js .hero-nav li:nth-child(1) { animation-delay: 0.7s; }
+.js .hero-nav li:nth-child(2) { animation-delay: 0.82s; }
+
+.js .badge { animation: heroUp 0.9s var(--hero-ease) 0.6s backwards; }
+
+.js .big .ci {
+  animation: letterUp 1.15s var(--hero-ease) backwards;
+  animation-delay: calc(0.8s + var(--n, 0) * 65ms);
+}
+
+.js .rule { animation: ruleDraw 1.1s var(--hero-ease) 1.5s backwards; }
+.js .company { animation: heroUp 1s var(--hero-ease) 1.7s backwards; }
+
+@keyframes heroPanel { from { opacity: 0; transform: translateY(54px) scale(0.975); } }
+@keyframes heroDrop  { from { opacity: 0; transform: translateY(-26px); } }
+@keyframes heroUp    { from { opacity: 0; transform: translateY(30px); } }
+@keyframes letterUp  { from { transform: translateY(125%) rotate(7deg); } }
+@keyframes ruleDraw  { from { transform: scaleX(0); } }
+@keyframes dotPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(194, 249, 255, 0.65); }
+  70%  { box-shadow: 0 0 0 14px rgba(194, 249, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(194, 249, 255, 0); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .panel { min-height: min(680px, 90svh); border-radius: 22px; }
+  .hero-nav ul { gap: 2px; }
+}
+@media (max-width: 520px) {
+  .nav-link { padding: 12px 14px; }
+  .nav-link span { display: none; }            /* tinggal ikon di layar sangat kecil */
+  .nav-link i { font-size: 1.35em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .panel, .js .hero-nav > .nav-link, .js .hero-nav li, .js .badge,
+  .js .big .ci, .js .rule, .js .company, .badge::before { animation: none; }
+  .content { translate: none; transition: none; }
+}

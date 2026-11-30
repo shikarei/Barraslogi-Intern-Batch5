@@ -1,0 +1,9 @@
+/* =========================================================
+   css/pages/flood.css — pengaturan khusus halaman "Analisis Ruas Jalur Kritis Terhadap Gangguan Banjir"
+   Tambahkan gaya unik halaman ini di bawah.
+   ========================================================= */
+:root {
+  --page-accent: var(--amber);            /* aksen pada latar hitam / navy */
+  --page-accent-light: #8a4100;            /* aksen pada latar #B4C8DB (harus cukup gelap) */
+  --page-hero-image: var(--project-bg-image);      /* foto hero: ganti dengan url("../../assets/img/...") */
+}
