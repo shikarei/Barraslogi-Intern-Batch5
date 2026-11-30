@@ -39,7 +39,7 @@ const PAGE_DATA = {
       ],
       "images": [
         { "src": "assets/img/strix1.png", "caption": "Citra sebelum pengolahan" },
-        { "src": "assets/img/strix2.png", "caption": "Citra setelah konversi dan resampling" }
+        { "src": "assets/img/strix3.png", "caption": "Citra setelah konversi dan resampling" }
       ]
     },
     {
