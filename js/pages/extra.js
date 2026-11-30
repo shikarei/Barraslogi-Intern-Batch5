@@ -67,7 +67,7 @@ const PAGE_DATA = {
       "itemsLabel": "Yang dikerjakan",
       "items": [
         "Akses Copernicus Browser",
-        "Pengambilan citra dengan script"
+        "Pengambilan citra & enhance resolusi dengan script"
       ],
       "tools": [
         "Copernicus Browser",
