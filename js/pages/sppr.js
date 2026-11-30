@@ -40,15 +40,15 @@ const PAGE_DATA = {
     },
     {
       "title": "Digitasi bounding box 250 × 250 m",
-      "text": "Citra mosaik 50 cm - AOI Kab. Subang - Total 105 Bounding Box (15 Oktober–3 November)."
+      "text": "Citra mosaik 50 cm - AOI Kab. Subang - Total 105 Bounding Box - Fokus Water, Grassland, Cropland (15 Oktober–3 November)."
     },
     {
       "title": "Digitasi pada Foto udara",
-      "text": "FU Karanganyar Cigadung (Box 1–15) & FU Tambakmekar (Box 16–25), (12–23 November)."
+      "text": "FU Karanganyar Cigadung (Box 1–15) & FU Tambakmekar (Box 16–25) - Fokus Cropland & Building (12–23 November)."
     },
     {
       "title": "Conversion & Merge",
-      "text": "Konversi hasil training model dari SuperMap & lalu merge dataset dengan script Python (24 November)."
+      "text": "Konversi hasil training model dari SuperMap & lalu merge dataset melalui script Python (24 November)."
     },
     {
       "title": "Inference Model",
