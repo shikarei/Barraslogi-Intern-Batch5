@@ -2,9 +2,15 @@
   "name": "batch5-export-pdf",
   "private": true,
   "type": "module",
-  "scripts": { "export": "node export-pdf.mjs" },
+  "scripts": {
+    "export": "node export-pdf.mjs all",
+    "export:high": "node export-pdf.mjs high",
+    "export:medium": "node export-pdf.mjs medium",
+    "export:low": "node export-pdf.mjs low"
+  },
   "dependencies": {
     "pdf-lib": "^1.17.1",
-    "playwright-core": "^1.48.0"
+    "playwright-core": "^1.48.0",
+    "sharp": "^0.35.6"
   }
 }
