@@ -49,6 +49,7 @@
   gap: 16px;
   padding: clamp(20px, 2.6vw, 34px) clamp(22px, 4vw, 56px);
 }
+
 .hero-nav ul {
   display: flex;
   gap: 6px;
@@ -74,22 +75,39 @@
   text-decoration: none;
   transition: background 0.3s ease, color 0.3s ease, transform 0.4s var(--hero-ease);
 }
+
 .nav-link i {
   font-size: 1.25em;
   color: var(--cyan);
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
 }
-.nav-link:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
-.nav-link:hover i { transform: scale(1.22) rotate(-8deg); color: var(--amber); }
-.nav-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 
-.hero-nav > .nav-link {                       /* Home berdiri sendiri */
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.nav-link:hover i {
+  transform: scale(1.22) rotate(-8deg);
+  color: var(--amber);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.hero-nav>.nav-link {
+  /* Home berdiri sendiri */
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.16);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
-.nav-link.is-active { background: rgba(255, 255, 255, 0.14); }
+
+.nav-link.is-active {
+  background: rgba(255, 255, 255, 0.14);
+}
 
 /* ---------- Judul ---------- */
 .content {
@@ -126,6 +144,7 @@ h1 {
   background: rgba(194, 249, 255, 0.1);
   border: 1px solid rgba(194, 249, 255, 0.45);
 }
+
 .badge::before {
   content: "";
   width: 10px;
@@ -143,6 +162,7 @@ h1 {
   letter-spacing: -0.015em;
   text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45);
 }
+
 /* Setiap huruf punya "topeng" agar bisa menyelinap naik */
 .big .c {
   display: inline-block;
@@ -151,7 +171,11 @@ h1 {
   padding: 0.08em 0.02em 0.18em;
   margin: -0.08em -0.02em -0.18em;
 }
-.big .ci { display: inline-block; transform-origin: 0% 100%; }
+
+.big .ci {
+  display: inline-block;
+  transform-origin: 0% 100%;
+}
 
 .rule {
   display: block;
@@ -172,6 +196,7 @@ h1 {
   line-height: 1.3;
   color: var(--white);
 }
+
 .company-ic {
   flex: none;
   width: clamp(46px, 4.4vw, 56px);
@@ -195,50 +220,184 @@ h1 {
    ANIMASI PEMBUKA (aktif jika JS jalan)
    urutan: panel -> navigasi -> badge -> huruf judul -> garis -> perusahaan
    ========================================================= */
-.js .panel { animation: heroPanel 1.4s var(--hero-ease) backwards; }
+.js .panel {
+  animation: heroPanel 1.4s var(--hero-ease) backwards;
+}
 
-.js .hero-nav > .nav-link,
+.js .hero-nav>.nav-link,
 .js .hero-nav li {
   animation: heroDrop 0.9s var(--hero-ease) backwards;
 }
-.js .hero-nav > .nav-link { animation-delay: 0.55s; }
-.js .hero-nav li:nth-child(1) { animation-delay: 0.7s; }
-.js .hero-nav li:nth-child(2) { animation-delay: 0.82s; }
 
-.js .badge { animation: heroUp 0.9s var(--hero-ease) 0.6s backwards; }
+.js .hero-nav>.nav-link {
+  animation-delay: 0.55s;
+}
+
+.js .hero-nav li:nth-child(1) {
+  animation-delay: 0.7s;
+}
+
+.js .hero-nav li:nth-child(2) {
+  animation-delay: 0.82s;
+}
+
+.js .badge {
+  animation: heroUp 0.9s var(--hero-ease) 0.6s backwards;
+}
 
 .js .big .ci {
   animation: letterUp 1.15s var(--hero-ease) backwards;
   animation-delay: calc(0.8s + var(--n, 0) * 65ms);
 }
 
-.js .rule { animation: ruleDraw 1.1s var(--hero-ease) 1.5s backwards; }
-.js .company { animation: heroUp 1s var(--hero-ease) 1.7s backwards; }
+.js .rule {
+  animation: ruleDraw 1.1s var(--hero-ease) 1.5s backwards;
+}
 
-@keyframes heroPanel { from { opacity: 0; transform: translateY(54px) scale(0.975); } }
-@keyframes heroDrop  { from { opacity: 0; transform: translateY(-26px); } }
-@keyframes heroUp    { from { opacity: 0; transform: translateY(30px); } }
-@keyframes letterUp  { from { transform: translateY(125%) rotate(7deg); } }
-@keyframes ruleDraw  { from { transform: scaleX(0); } }
+.js .company {
+  animation: heroUp 1s var(--hero-ease) 1.7s backwards;
+}
+
+@keyframes heroPanel {
+  from {
+    opacity: 0;
+    transform: translateY(54px) scale(0.975);
+  }
+}
+
+@keyframes heroDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+
+@keyframes heroUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes letterUp {
+  from {
+    transform: translateY(125%) rotate(7deg);
+  }
+}
+
+@keyframes ruleDraw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes dotPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(194, 249, 255, 0.65); }
-  70%  { box-shadow: 0 0 0 14px rgba(194, 249, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(194, 249, 255, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(194, 249, 255, 0.65);
+  }
+
+  70% {
+    box-shadow: 0 0 0 14px rgba(194, 249, 255, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(194, 249, 255, 0);
+  }
 }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
-  .panel { min-height: min(680px, 90svh); border-radius: 22px; }
-  .hero-nav ul { gap: 2px; }
+  .panel {
+    min-height: min(680px, 90svh);
+    border-radius: 22px;
+  }
+
+  .hero-nav ul {
+    gap: 2px;
+  }
 }
+
 @media (max-width: 520px) {
-  .nav-link { padding: 12px 14px; }
-  .nav-link span { display: none; }            /* tinggal ikon di layar sangat kecil */
-  .nav-link i { font-size: 1.35em; }
+  .nav-link {
+    padding: 12px 14px;
+  }
+
+  .nav-link span {
+    display: none;
+  }
+
+  /* tinggal ikon di layar sangat kecil */
+  .nav-link i {
+    font-size: 1.35em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .panel, .js .hero-nav > .nav-link, .js .hero-nav li, .js .badge,
-  .js .big .ci, .js .rule, .js .company, .badge::before { animation: none; }
-  .content { translate: none; transition: none; }
+
+  .js .panel,
+  .js .hero-nav>.nav-link,
+  .js .hero-nav li,
+  .js .badge,
+  .js .big .ci,
+  .js .rule,
+  .js .company,
+  .badge::before {
+    animation: none;
+  }
+
+  .content {
+    translate: none;
+    transition: none;
+  }
+}
+
+
+
+/* ---------- Tombol unduh PDF ---------- */
+.dl-pdf {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+  background: linear-gradient(110deg, var(--cyan), var(--amber));
+  background-size: 160% 100%;
+  box-shadow: 0 14px 34px -14px rgba(255, 181, 107, 0.7);
+  transition: transform 0.4s var(--hero-ease), box-shadow 0.4s ease, background-position 0.6s ease;
+}
+
+.dl-pdf i {
+  font-size: 1.25em;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dl-pdf:hover {
+  transform: translateY(-3px);
+  background-position: 100% 0;
+  box-shadow: 0 20px 40px -14px rgba(194, 249, 255, 0.55);
+}
+
+.dl-pdf:hover i {
+  transform: translateY(3px) scale(1.12);
+}
+
+.dl-pdf:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.js .dl-pdf {
+  animation: heroUp 1s var(--hero-ease) 1.9s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .dl-pdf {
+    animation: none;
+  }
 }
